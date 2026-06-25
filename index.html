@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>접근성 준수 데모 웹페이지</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <header>
+        <nav aria-label="주요 메뉴" class="main-tabs" role="tablist">
+          <button
+            type="button"
+            id="tab-home"
+            class="tab-btn"
+            role="tab"
+            aria-selected="true"
+          >
+            홈
+          </button>
+          <button
+            type="button"
+            id="tab-notice"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+          >
+            공지사항
+          </button>
+          <button
+            type="button"
+            id="tab-board"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-board"
+          >
+            자유게시판
+          </button>
+          <button
+            type="button"
+            id="tab-contact"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+          >
+            고객센터
+          </button>
+        </nav>
+
+        <div class="view-controls" aria-label="화면 설정">
+          <button type="button" id="theme-toggle" class="toggle-btn">
+            다크 모드
+          </button>
+          <button type="button" id="mobile-toggle" class="toggle-btn">
+            모바일 버전
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="panel-home" class="panel panel-home active">
+          <h1 class="blind">홈 화면</h1>
+          <p>
+            이 페이지는 웹 접근성의 핵심 요소들을 포함하여 누구나 쉽게 사용할 수
+            있도록 제작되었습니다.
+          </p>
+          <img src="./img/Image2.png" alt="접근성 준수 웹페이지" />
+        </section>
+
+        <section id="panel-notice" class="panel panel-notice">
+          <div class="panel-header">
+            <h2>공지사항</h2>
+            <div class="sort-controls">
+              <label for="sort-select" class="blind">게시글 정렬</label>
+              <select id="sort-select">
+                <option value="newest">최신순</option>
+                <option value="updated">업데이트순</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="notice-announcer" class="blind" aria-live="polite"></div>
+          <ul id="notice-list" class="notice-list"></ul>
+        </section>
+
+        <section
+          id="panel-board"
+          class="panel panel-board"
+          hidden
+          role="tabpanel"
+          aria-labelledby="tab-board"
+        >
+          <h2>자유게시판</h2>
+
+          <div id="board-announcer" class="blind" aria-live="polite"></div>
+
+          <ul id="board-list" class="board-list"></ul>
+
+          <nav aria-label="게시판 페이지 탐색" class="pagination-nav">
+            <button
+              type="button"
+              id="btn-prev"
+              class="page-btn"
+              aria-label="이전 페이지"
+            >
+              이전
+            </button>
+            <div id="page-numbers" class="page-numbers"></div>
+            <button
+              type="button"
+              id="btn-next"
+              class="page-btn"
+              aria-label="다음 페이지"
+            >
+              다음
+            </button>
+          </nav>
+        </section>
+
+        <section id="panel-contact" class="panel panel-contact">
+          <h2>고객 센터</h2>
+
+          <div class="sub-tabs" role="tablist">
+            <button
+              type="button"
+              id="sub-tab-inquiry"
+              class="tab-btn"
+              role="tab"
+              aria-selected="true"
+            >
+              1:1 문의
+            </button>
+
+            <button
+              type="button"
+              id="sub-tab-faq"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+            >
+              자주 묻는 질문
+            </button>
+          </div>
+
+          <div class="sub-panel sub-panel-inquiry active">
+            <form>
+              <div>
+                <label for="username">이름</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  required
+                  aria-describedby="username-error"
+                />
+                <span id="username-error" class="error-msg"
+                  >이름은 필수 입력 항목입니다.</span
+                >
+              </div>
+              <div>
+                <label for="email">이메일</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  aria-describedby="email-error"
+                />
+                <span id="email-error" class="error-msg"
+                  >올바른 이메일 형식(예: name@domain.com)으로 입력해
+                  주세요.</span
+                >
+              </div>
+              <div>
+                <label for="message">메시지</label>
+                <textarea id="message" name="message"></textarea>
+              </div>
+              <button type="submit" class="submit-btn">전송</button>
+            </form>
+          </div>
+
+          <div class="sub-panel sub-panel-faq">
+            <details class="faq-item">
+              <summary>비밀번호를 잊어버렸어요.</summary>
+              <div class="faq-answer">
+                로그인 화면의 '비밀번호 찾기' 링크를 통해 재설정할 수 있습니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>다크 모드는 어떻게 켜나요?</summary>
+              <div class="faq-answer">
+                화면 우측 상단의 '다크 모드' 버튼을 누르시면 활성화됩니다.
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section
+          id="panel-post-detail"
+          class="panel panel-post-detail"
+          hidden
+          role="region"
+          aria-labelledby="post-detail-title"
+        >
+          <div class="post-detail-header">
+            <h2 id="post-detail-title" tabindex="-1">게시글 제목</h2>
+            <div id="post-detail-meta" class="post-meta">
+              작성자 및 날짜 정보
+            </div>
+          </div>
+
+          <div id="post-detail-content" class="post-content">
+            게시글 내용이 표시되는 영역입니다.
+          </div>
+
+          <div class="post-actions">
+            <button type="button" id="btn-prev-post" class="post-btn">
+              이전글
+            </button>
+            <button type="button" id="btn-list" class="post-btn">목록</button>
+            <button type="button" id="btn-next-post" class="post-btn">
+              다음글
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <small>&copy; 2026 접근성 준수 데모 페이지</small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

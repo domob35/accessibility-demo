@@ -1,0 +1,516 @@
+/* ========== 기본 스타일 ========== */
+body {
+  background: #fff;
+  color: #222;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.app-wrapper {
+  transition:
+    max-width 0.3s,
+    box-shadow 0.3s;
+}
+
+/* 스크린 리더용 숨김 & 키보드 초점 유지 */
+.blind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========== 공통 UI 및 버튼 스타일 ========== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  padding: 0 16px;
+  border-bottom: 1px solid #ddd;
+}
+main,
+footer {
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+
+/* 탭 및 토글 버튼 공통 */
+.tab-btn,
+.toggle-btn {
+  min-height: 44px; /* 모바일 터치 최적화 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+
+/* 키보드 접근성 (Focus 테두리) */
+.tab-btn:focus,
+.toggle-btn:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* ========== 탭(Tab) 메뉴 UI ========== */
+.main-tabs,
+.sub-tabs {
+  display: flex;
+  gap: 10px;
+}
+.tab-btn {
+  padding: 10px 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+  border-bottom: 3px solid transparent;
+}
+.sub-tabs .tab-btn {
+  font-size: 1rem;
+  padding: 8px 12px;
+}
+
+/* 선택된 탭 스타일 (ARIA 속성 기반) */
+.tab-btn[aria-selected="true"] {
+  color: #0066cc;
+  border-bottom-color: #0066cc;
+}
+
+/* ========== 패널 제어 (탭 클릭 시 화면 전환) ========== */
+/* 기본 숨김 */
+.panel,
+.sub-panel {
+  display: none;
+}
+/* JS가 active 클래스를 넣으면 노출 및 애니메이션 */
+.panel.active,
+.sub-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== 홈 탭 패널 (가운데 정렬 및 적응형 이미지) ========== */
+.panel-home.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+}
+.panel-home p {
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+  word-break: keep-all;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box; /* 테두리 포함 계산 */
+  border: 2px solid #005688;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ========== 화면 설정 토글 (다크 모드 / 모바일 보기) ========== */
+.view-controls {
+  display: flex;
+  gap: 10px;
+}
+.toggle-btn {
+  background: #e0e0e0;
+  color: #333;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 버튼이 눌린 상태의 색상 */
+#theme-toggle.active {
+  background: #333;
+  color: #fff;
+}
+#mobile-toggle.active {
+  background: #0066cc;
+  color: #fff;
+}
+
+/* ========== 모바일 버전 적용 ========== */
+.app-wrapper.mobile-view {
+  max-width: 375px;
+  margin: 0 auto;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  min-height: 100vh;
+}
+body.dark-mode .app-wrapper.mobile-view {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* ========== 다크 모드 적용 ========== */
+body.dark-mode {
+  background: #121212;
+  color: #f1f1f1;
+}
+body.dark-mode .tab-btn {
+  color: #aaa;
+}
+body.dark-mode .tab-btn[aria-selected="true"] {
+  color: #66b3ff;
+  border-bottom-color: #66b3ff;
+}
+body.dark-mode .notice-title {
+  color: #99ccff;
+}
+body.dark-mode .notice-dates {
+  color: #aaa;
+}
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode textarea {
+  background: #2a2a2a;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .faq-item summary {
+  background: #333;
+  color: #fff;
+}
+
+/* ========== 게시판 및 폼 디자인 ========== */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sort-controls select {
+  padding: 5px;
+  font-size: 1rem;
+}
+.notice-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid #333;
+}
+.notice-item {
+  border-bottom: 1px solid #ccc;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.notice-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #004486;
+}
+.notice-dates {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+form div {
+  margin-bottom: 14px;
+}
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.submit-btn {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.faq-item {
+  border: 1px solid #ddd;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+.faq-item summary {
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #f9f9f9;
+}
+.faq-answer {
+  padding: 12px;
+  border-top: 1px solid #ddd;
+}
+
+/* ========== 폼 오류 메시지 스타일 ========== */
+.error-msg {
+  display: none;
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  font-weight: bold;
+}
+input:user-invalid ~ .error-msg {
+  display: block;
+}
+input:user-invalid {
+  border-color: #dc3545;
+  outline-color: #dc3545;
+}
+
+body.dark-mode .error-msg {
+  color: #ff6b6b;
+}
+body.dark-mode input:user-invalid {
+  border-color: #ff6b6b;
+  outline-color: #ff6b6b;
+}
+
+/* ========== 게시판 및 페이지네이션 스타일 ========== */
+.board-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid #333;
+}
+.board-item {
+  border-bottom: 1px solid #ccc;
+  padding: 15px 10px;
+}
+.board-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #004486;
+}
+.board-meta {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* 페이지네이션 컨테이너 */
+.pagination-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 20px;
+}
+.page-numbers {
+  display: flex;
+  gap: 5px;
+}
+
+/* 페이지 버튼 공통 (터치 영역 최소 44px) */
+.page-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-btn:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* 현재 선택된 페이지 */
+.page-btn.active {
+  background: #004486;
+  color: #fff;
+  font-weight: bold;
+  border-color: #004486;
+}
+
+/* 1페이지일 때 이전 버튼 등 클릭 불가 상태 */
+.page-btn:disabled {
+  background: #f1f1f1;
+  color: #aaa;
+  cursor: not-allowed;
+  border-color: #eee;
+}
+
+/* ========== 게시판 다크 모드 적용 ========== */
+body.dark-mode .board-title {
+  color: #99ccff;
+}
+body.dark-mode .board-meta {
+  color: #aaa;
+}
+body.dark-mode .page-btn {
+  background: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .page-btn.active {
+  background: #66b3ff;
+  color: #121212;
+  border-color: #66b3ff;
+}
+body.dark-mode .page-btn:disabled {
+  background: #222;
+  color: #666;
+  border-color: #333;
+}
+
+/* ========== 게시글 링크 및 상세 화면 스타일 ========== */
+
+/* 목록의 제목을 투명한 버튼으로 만들어 자연스러운 링크처럼 보이게 함 */
+.post-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+.post-link:hover,
+.post-link:focus {
+  text-decoration-color: #004486;
+  outline: none;
+}
+body.dark-mode .post-link:hover,
+body.dark-mode .post-link:focus {
+  text-decoration-color: #99ccff;
+}
+
+/* 상세 화면 내부 디자인 */
+.panel-post-detail {
+  background: #fdfdfd;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.post-detail-header {
+  border-bottom: 2px solid #333;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.post-detail-header h2 {
+  margin: 0 0 10px 0;
+  color: #004486;
+}
+/* 포커스 아웃라인 제거 (JS로 강제 포커스 이동 시 테두리 생김 방지) */
+.post-detail-header h2:focus {
+  outline: none;
+}
+.post-meta {
+  font-size: 0.9rem;
+  color: #666;
+}
+.post-content {
+  min-height: 200px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  white-space: pre-wrap;
+}
+
+/* 상세 화면 하단 버튼 그룹 */
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+.post-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  min-height: 44px; /* 터치 영역 44px 보장 */
+}
+.post-btn:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+.post-btn:disabled {
+  background: #f5f5f5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+#btn-list {
+  background: #004486;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+}
+
+/* 상세 화면 다크 모드 적용 */
+body.dark-mode .panel-post-detail {
+  background: #1e1e1e;
+  border-color: #444;
+}
+body.dark-mode .post-detail-header {
+  border-bottom-color: #555;
+}
+body.dark-mode .post-detail-header h2 {
+  color: #99ccff;
+}
+body.dark-mode .post-meta {
+  color: #aaa;
+}
+body.dark-mode .post-actions {
+  border-top-color: #555;
+}
+body.dark-mode .post-btn {
+  background: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .post-btn:disabled {
+  background: #222;
+  color: #666;
+  border-color: #333;
+}
+body.dark-mode #btn-list {
+  background: #66b3ff;
+  color: #121212;
+}
